@@ -1,0 +1,131 @@
+[33mcommit ec89ef77bd5a10881cb8e2054abce376efbfc1d3[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Samarth Bhardwaj <bhardwajsamarth122@gmail.com>
+Date:   Tue Dec 22 15:39:08 2026 +0530
+
+    Add AI practice projects
+
+[1mdiff --git a/modelLCEL/chatbotMark3/1-chatbots.ipynb b/modelLCEL/chatbotMark3/1-chatbots.ipynb[m
+[1mnew file mode 100644[m
+[1mindex 0000000..b52f255[m
+[1m--- /dev/null[m
+[1m+++ b/modelLCEL/chatbotMark3/1-chatbots.ipynb[m
+[36m@@ -0,0 +1,801 @@[m
+[32m+[m[32m{[m
+[32m+[m[32m "cells": [[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "cell_type": "markdown",[m
+[32m+[m[32m   "id": "b6f6e84f",[m
+[32m+[m[32m   "metadata": {},[m
+[32m+[m[32m   "source": [[m
+[32m+[m[32m    "## Building A Chatbot\n",[m
+[32m+[m[32m    "In this video We'll go over an example of how to design and implement an LLM-powered chatbot. This chatbot will be able to have a conversation and remember previous interactions.\n",[m
+[32m+[m[32m    "\n",[m
+[32m+[m[32m    "Note that this chatbot that we build will only use the language model to have a conversation. There are several other related concepts that you may be looking for:\n",[m
+[32m+[m[32m    "\n",[m
+[32m+[m[32m    "- Conversational RAG: Enable a chatbot experience over an external source of data\n",[m
+[32m+[m[32m    "- Agents: Build a chatbot that can take actions\n",[m
+[32m+[m[32m    "\n",[m
+[32m+[m[32m    "This video tutorial will cover the basics which will be helpful for those two more advanced topics."[m
+[32m+[m[32m   ][m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "cell_type": "code",[m
+[32m+[m[32m   "execution_count": 2,[m
+[32m+[m[32m   "id": "9715c06c",[m
+[32m+[m[32m   "metadata": {},[m
+[32m+[m[32m   "outputs": [[m
+[32m+[m[32m    {[m
+[32m+[m[32m     "data": {[m
+[32m+[m[32m      "text/plain": [[m
+[32m+[m[32m       "''"[m
+[32m+[m[32m      ][m
+[32m+[m[32m     },[m
+[32m+[m[32m     "execution_count": 2,[m
+[32m+[m[32m     "metadata": {},[m
+[32m+[m[32m     "output_type": "execute_result"[m
+[32m+[m[32m    }[m
+[32m+[m[32m   ],[m
+[32m+[m[32m   "source": [[m
+[32m+[m[32m    "import os\n",[m
+[32m+[m[32m    "from dotenv import load_dotenv\n",[m
+[32m+[m[32m    "load_dotenv() ## loading all the enviroment variable\n",[m
+[32m+[m[32m    "groq_api_key = os.getenv(\"GROQ_API_KEY\")\n",[m
+[32m+[m[32m    "groq_api_key"[m
+[32m+[m[32m   ][m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "cell_type": "code",[m
+[32m+[m[32m   "execution_count": 3,[m
+[32m+[m[32m   "id": "8412bb31",[m
+[32m+[m[32m   "metadata": {},[m
+[32m+[m[32m   "outputs": [[m
+[32m+[m[32m    {[m
+[32m+[m[32m     "name": "stderr",[m
+[32m+[m[32m     "output_type": "stream",[m
+[32m+[m[32m     "text": [[m
+[32m+[m[32m      "s:\\allAI\\modelLCEL\\lcel\\lib\\site-packages\\tqdm\\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html\n",[m
+[32m+[m[32m      "  from .autonotebook import tqdm as notebook_tqdm\n"[m
+[32m+[m[32m     ][m
+[32m+[m[32m    },[m
+[32m+[m[32m    {[m
+[32m+[m[32m     "data": {[m
+[32m+[m[32m      "text/plain": [[m
+[32m+[m[32m       "ChatGroq(profile={'max_input_tokens': 131072, 'max_output_tokens': 8192, 'image_inputs': False, 'audio_inputs': False, 'video_inputs': False, 'image_outputs': False, 'audio_outputs': False, 'video_outputs': False, 'reasoning_output': False, 'tool_calling': True}, client=<groq.resources.chat.completions.Completions object at 0x0000019DC04A2E00>, async_client=<groq.resources.chat.completions.AsyncCompletions object at 0x0000019DC04A2D10>, model_name='llama-3.1-8b-instant', model_kwargs={}, groq_api_key=SecretStr('**********'))"[m
+[32m+[m[32m      ][m
+[32m+[m[32m     },[m
+[32m+[m[32m     "execution_count": 3,[m
+[32m+[m[32m     "metadata": {},[m
+[32m+[m[32m     "output_type": "execute_result"[m
+[32m+[m[32m    }[m
+[32m+[m[32m   ],[m
+[32m+[m[32m   "source": [[m
+[32m+[m[32m    "from langchain_groq import ChatGroq\n",[m
+[32m+[m[32m    "model = ChatGroq(model=\"llama-3.1-8b-instant\", groq_api_key= groq_api_key)\n",[m
+[32m+[m[32m    "model"[m
+[32m+[m[32m   ][m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "cell_type": "code",[m
+[32m+[m[32m   "execution_count": 4,[m
+[32m+[m[32m   "id": "131801ed",[m
+[32m+[m[32m   "metadata": {},[m
+[32m+[m[32m   "outputs": [[m
+[32m+[m[32m    {[m
+[32m+[m[32m     "data": {[m
+[32m+[m[32m      "text/plain": [[m
+[32m+[m[32m       "AIMessage(content=\"Nice to meet you, Samarth Bhardwaj! I'm a large language model, and I'm here to assist you with any questions or topics related to generative AI development. It's great to connect with a fellow AI enthusiast!\\n\\nWhat specific areas of generative AI development are you interested in? Are you working on a project, or do you have any questions about topics like GANs, Transformers, or other AI models? Feel free to share, and I'll do my best to help.\", additional_kwargs={}, response_metadata={'token_usage': {'completion_tokens': 104, 'prompt_tokens': 54, 'total_tokens': 158, 'completion_time': 0.144124272, 'completion_tokens_details': None, 'prompt_time': 0.00257971, 'prompt_tokens_details': None, 'queue_time': 0.04598391, 'total_time': 0.146703982}, 'model_name': 'llama-3.1-8b-instant', 'system_fingerprint': 'fp_f757f4b0bf', 'service_tier': 'on_demand', 'finish_reason': 'stop', 'logprobs': None, 'model_provider': 'groq'}, id='lc_run--019c8a4e-4b71-7d71-b204-e3ebd30cad98-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 54, 'output_tokens': 104, 'total_tokens': 158})"[m
+[32m+[m[32m      ][m
+[32m+[m[32m     },[m
+[32m+[m[32m     "execution_count": 4,[m
+[32m+[m[32m     "metadata": {},[m
+[32m+[m[32m     "output_type": "execute_result"[m
+[32m+[m[32m    }[m
+[32m+[m[32m   ],[m
+[32m+[m[32m   "source": [[m
+[32m+[m[32m    "from langchain_core.messages import HumanMessage\n",[m
+[32m+[m[32m    "model.invoke([HumanMessage(content=\"hi, My name is Samarth Bhardwaj and i am generative AI developer \")])"[m
+[32m+[m[32m   ][m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m   "cell_type": "code",[m
+[32m+[m[32m   "execution_count": 5,[m
+[32m+[m[32m   "id": "31558b01",[m
+[32m+[m[32m   "metadata": {},[m
+[32m+[m[32m   "outputs": [[m
+[32m+[m[32m    {[m
+[32m+[m[32m     "data": {[m
+[32m+[m[32m      "text/plain": [[m
+[32m+[m[32m       "AIMessage(content=\"Your name is Krish, and you're a Chief AI Engineer.\", additional_kwargs={}, response_metadata={'token_usage': {'completion_tokens': 14, 'prompt_tokens': 117, 'total_tokens': 131, 'completion_time': 0.015957141, 'completion_tokens_details': None, 'prompt_time': 0.006951256, 'prompt_tokens_details': None, 'queue_time': 0.046558832, 'total_time': 0.022908397}, 'model_name': 'llama-3.1-8b-instant', 'system_fingerprint': 'fp_4387d3edbb', 'service_tier': 'on_demand', 'finish_reason': 'stop', 'logprobs': None, 'model_provider': 'groq'}, id='lc_run--019c8a4e-4d15-75d1-bf99-fdfebe323e10-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 117, 'output_tokens': 14, 'total_tokens': 131})"[m
+[32m+[m[32m      ][m
+[32m+[m[32m     },[m
+[32m+[m[32m     "execution_count": 5,[m
+[32m+[m[32m     "metadata": {},[m
+[32m+[m[32m     "output_type": "execute_result"[m
+[32m+[m[32m    }[m
+[32m+[m[32m   ],[m
+[32m+[m[32m   "source": [[m
+[32m+[m[32m    "from langchain_core.messages import AIMessage\n",[m
+[32m+[m[32m    "model.invoke(\n",[m
+[32m+[m[32m    "    [\n",[m
+[32m+[m[32m    "        HumanMessage(content=\"Hi , My name is Krish and I am a Chief AI Engineer\"),\n",[m
+[32m+[m[32m    "        AIMessage(content=\"Hello Krish! It's nice to meet you. \\n\\nAs a Chief AI Engineer, what kind of projects are you working on these days? \\n\\nI'm always eager to learn more about t

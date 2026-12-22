@@ -1,0 +1,29 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Project-specific environments
+huggingFaceWithLangchain/fix/
+cassandra/cas/
+maths_problem_solver/math/
+gen_AI/genEnv/
+text_summarization/txt/
+
+
+# Python dependencies and cache
+**/site-packages/
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/

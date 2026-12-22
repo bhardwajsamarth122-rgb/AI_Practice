@@ -1,0 +1,8 @@
+crewai==0.28.8
+crewai-tools==0.1.6
+langchain==0.1.20
+langchain-groq==0.1.5
+streamlit==1.35.0
+python-dotenv==1.0.0
+
+## conda activate crewai311  
